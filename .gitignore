@@ -39,7 +39,7 @@ worker/backup.sql
 worker/seed.sql
 
 # ---- 前端 ----
-web/dist/
+# web/dist is committed so the hosted check does not have to build it
 web/.vite/
 web/*.tsbuildinfo
 web/.eslintcache

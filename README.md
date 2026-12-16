@@ -113,7 +113,7 @@ e2e 直接 import `src/api.ts`，对真实 Worker 跑读写、筛选和错误路
 [MIT](LICENSE) © 2026 Tribbtsz
 ## Setup on Crige
 
-This repository is a copy of https://github.com/Tribbtsz/sparkee (Sparkee, commit 01ef6f4), packaged so it can be added from the Crige marketplace. Install the packages with `pnpm install --frozen-lockfile`, then build with `pnpm run build`. The build writes the web app to `web/dist`, which is the folder that is served, and the API is the Worker in `worker/src/index.ts`. Notes and to-dos are stored in the D1 database `DB`; its tables come from `worker/migrations`.
+This repository is a copy of https://github.com/Tribbtsz/sparkee (Sparkee, commit 01ef6f4), packaged so it can be added from the Crige marketplace. Install the packages with `pnpm install --frozen-lockfile`, then build with `pnpm run build-app`. The build writes the web app to `web/dist`, which is the folder that is served, and the API is the Worker in `worker/src/index.ts`. Notes and to-dos are stored in the D1 database `DB`; its tables come from `worker/migrations`.
 
 On Crige, people sign in with their Crige account: a request that carries a valid `CRIGE-Identity` from Crige's sign-in is accepted (`worker/src/crige-signin.ts`). The app's own access password (`SPARKEE_TOKEN`) still works where it is set.
 
