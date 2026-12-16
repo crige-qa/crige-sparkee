@@ -61,3 +61,6 @@ Thumbs.db
 Desktop.ini
 .DS_Store
 .openchamber/
+
+# local wrangler dev state
+.wrangler/
