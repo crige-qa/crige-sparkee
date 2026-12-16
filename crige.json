@@ -1,1 +1,1 @@
-{ "version": 1, "uses": [], "auth": { "mode": "crige" } }
+{ "version": 1, "uses": [], "auth": { "mode": "crige" }, "health": "/api/health" }
