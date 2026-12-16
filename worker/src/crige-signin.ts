@@ -5,24 +5,33 @@
  * `CRIGE-Identity` header, a short-lived ES256 JWT signed by Crige, and any `CRIGE-Identity`
  * a visitor sent is removed before the request arrives. This file checks that token the way the
  * contract says: keys from https://accounts.crige.com/.well-known/jwks.json, ES256 only,
- * issuer https://accounts.crige.com, audience `app.<id>`, and `exp`.
+ * issuer https://accounts.crige.com, `exp`, and the audience exactly `app.<this App's id>`.
  *
- * The App id is not known when the code is packaged, so the audience is checked to be an
- * `app.<id>` value. A token minted for another App could only be replayed here by someone who
- * can reach this Worker without passing Crige's front, which removes visitor-sent tokens.
+ * The App's own id comes from the plain variable CRIGE_APP_ID, which Crige sets on every
+ * Marketplace install. Without it no token can be tied to this App, so nothing is accepted.
  */
 import { createRemoteJWKSet, jwtVerify } from 'jose'
 
 const ISSUER = 'https://accounts.crige.com'
 const keys = createRemoteJWKSet(new URL(`${ISSUER}/.well-known/jwks.json`))
 
-export async function crigeIdentity(request: Request): Promise<{ sub: string } | null> {
+/** Test hook: lets local tests verify against their own keys. Production uses Crige's keys. */
+let keySource: Parameters<typeof jwtVerify>[1] = keys
+export function setKeySourceForTests(k: Parameters<typeof jwtVerify>[1]) {
+  keySource = k
+}
+
+export async function crigeIdentity(request: Request, appId: string | undefined): Promise<{ sub: string } | null> {
+  const id = (appId ?? '').trim()
+  if (!id) return null
   const token = request.headers.get('crige-identity')
   if (!token) return null
   try {
-    const { payload } = await jwtVerify(token, keys, { issuer: ISSUER, algorithms: ['ES256'] })
-    const aud = Array.isArray(payload.aud) ? payload.aud : [payload.aud]
-    if (!aud.some((a) => typeof a === 'string' && /^app\.[A-Za-z0-9_-]+$/.test(a))) return null
+    const { payload } = await jwtVerify(token, keySource, {
+      issuer: ISSUER,
+      audience: `app.${id}`,
+      algorithms: ['ES256'],
+    })
     if (typeof payload.sub !== 'string' || !payload.sub) return null
     return { sub: payload.sub }
   } catch {

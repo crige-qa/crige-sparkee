@@ -82,8 +82,13 @@ app.get('/api/health', async (c) => {
 })
 
 app.use('/api/*', async (c, next) => {
-  // Signed in with Crige: the request came through Crige's sign-in and carries a valid identity.
-  if (await crigeIdentity(c.req.raw)) return next()
+  // Crige sets CRIGE_APP_ID on every Marketplace install. Without it a sign-in token cannot be tied to
+  // this App, so every API request is refused (the public health check above still answers).
+  const appId = ((c.env as { CRIGE_APP_ID?: string }).CRIGE_APP_ID ?? '').trim()
+  if (!appId) return c.json({ error: 'CRIGE_APP_ID is not set; this server refuses every request until it is' }, 503)
+
+  // Signed in with Crige: a valid identity whose audience is exactly app.<this App's id>.
+  if (await crigeIdentity(c.req.raw, appId)) return next()
 
   const expected = (c.env.SPARKEE_TOKEN ?? '').trim()
   if (expected === '') {
