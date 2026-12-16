@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/png" sizes="64x64" href="/favicon-v2.png" />
+    <link rel="manifest" href="/manifest.webmanifest" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon-v2.png" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="application-name" content="Sparkee" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-title" content="Sparkee" />
+    <meta
+      name="description"
+      content="Sparkee —— 随手记下闪念的极简笔记应用。输入 #标签 自动归类，支持置顶、归档、全文搜索与日期筛选。"
+    />
+    <meta name="theme-color" content="#F7F8FA" />
+    <title>Sparkee</title>
+    <style>html,body{background:#f7f8fa;margin:0}html[data-theme=dark],html[data-theme=dark] body{background:#0d0e11}#boot{z-index:9999;background:inherit;flex-direction:column;justify-content:center;align-items:center;gap:14px;transition:opacity .18s ease-out;display:flex;position:fixed;inset:0}#boot img{border-radius:14px;width:56px;height:56px;animation:1.5s ease-in-out .3s infinite boot-pulse}#boot .boot-label{letter-spacing:.02em;color:#00000073;font:500 13px/1 system-ui,-apple-system,Segoe UI,sans-serif}html[data-theme=dark] #boot .boot-label{color:#ffffff8a}#boot.boot-done{opacity:0;pointer-events:none}#boot.boot-failed{cursor:pointer}#boot.boot-failed img{opacity:.5;animation:none}#boot.boot-failed .boot-label{color:#000000bf;text-decoration:underline}html[data-theme=dark] #boot.boot-failed .boot-label{color:#ffffffc7}#boot .boot-fallback{color:#00000073;text-align:center;padding:0 24px;font:500 13px/1.6 system-ui,-apple-system,Segoe UI,sans-serif;display:none}html[data-theme=dark] #boot .boot-fallback{color:#ffffff8a}@keyframes boot-pulse{0%,to{opacity:1;transform:scale(1)}50%{opacity:.72;transform:scale(.9)}}@media (prefers-reduced-motion:reduce){#boot img{animation:none}}</style>
+    <script>
+      // 首屏防闪烁：在样式生效前就把主题写到 <html>，否则「深色」会先亮一下再变暗。
+      // 与 src/theme.ts 共用 localStorage 键 sparkee.theme，逻辑保持等价。
+      ;(function () {
+        try {
+          var mode = localStorage.getItem('sparkee.theme') || 'system'
+          var dark =
+            mode === 'dark' ||
+            (mode !== 'light' && window.matchMedia('(prefers-color-scheme: dark)').matches)
+          var t = dark ? 'dark' : 'light'
+          document.documentElement.dataset.theme = t
+          document.documentElement.style.colorScheme = t
+          var m = document.querySelector('meta[name="theme-color"]')
+          if (m) m.setAttribute('content', dark ? '#0D0E11' : '#F7F8FA')
+        } catch (e) {
+          /* localStorage 不可用（隐私模式等）时保持默认浅色 */
+        }
+      })()
+    </script>
+    <script type="module" crossorigin src="/assets/index-B89FPgU0.js"></script>
+    <link rel="stylesheet" crossorigin href="/assets/index-kH2YF3Zl.css">
+  </head>
+  <body>
+    <noscript>
+      <style>#boot .boot-label{display:none}#boot .boot-fallback{display:block}</style>
+    </noscript>
+    <div id="boot" role="status" aria-live="polite">
+      <img src="/favicon-v2.png" alt="" width="56" height="56" />
+      <span class="boot-label">正在加载…</span>
+      <span class="boot-fallback">需要启用 JavaScript 才能使用 Sparkee。</span>
+    </div>
+    <div id="app"></div>
+    <script>
+      // 应用挂载后会移除 #boot；12 秒后还在，说明启动失败（脚本 404 / 缓存损坏 /
+      // 网络卡死），此时给用户一个手动重试的出口，而不是永远停在「正在加载…」。
+      setTimeout(function () {
+        var boot = document.getElementById('boot')
+        if (!boot) return
+        boot.className = 'boot-failed'
+        var label = boot.querySelector('.boot-label')
+        if (label) label.textContent = '加载失败，点此重试'
+        boot.addEventListener('click', function () {
+          if (label) label.textContent = '正在重试…'
+          location.reload()
+        })
+      }, 12000)
+    </script>
+  </body>
+</html>
