@@ -21,7 +21,8 @@
     "build:web": "pnpm --dir web install --frozen-lockfile && pnpm --dir web build",
     "deploy": "pnpm run build:web && pnpm --dir worker install --frozen-lockfile && node worker/scripts/build-secrets.mjs && pnpm --dir worker exec cf deploy --secrets-file secrets.env",
     "preview": "pnpm run build:web && pnpm --dir worker install --frozen-lockfile && node worker/scripts/build-secrets.mjs && pnpm --dir worker exec cf previews deploy --secrets-file secrets.env",
-    "build-app": "pnpm run build:web && pnpm --dir worker install --frozen-lockfile"
+    "build-app": "pnpm run build:web && pnpm --dir worker install --frozen-lockfile",
+    "build": "pnpm --dir worker install --frozen-lockfile"
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",
