@@ -13,8 +13,8 @@ importers:
   .:
     dependencies:
       hono:
-        specifier: ^4.13.19
-        version: 4.13.19
+        specifier: ^5.0.3
+        version: 5.0.3
       jose:
         specifier: ^5.10.0
         version: 5.10.0
@@ -496,9 +496,9 @@ packages:
     engines: {node: ^8.16.0 || ^10.6.0 || >=11.0.0}
     os: [darwin]
 
-  hono@4.13.19:
-    resolution: {integrity: sha512-KmXvQAXwcAHV+muzbIwoJ23niEB5nMoDVr9WcRkU8mvjUECm/1+7v4Jgp7P7a+H6MLFrh+vXrGonGrGS+RQfkA==}
-    engines: {node: '>=16.9.0'}
+  hono@5.0.3:
+    resolution: {integrity: sha512-2xMH6gh8+aX9cAOtx+IflNZIwEHP5tvs7ENACWW07kyAIAdSqKl3XkfcTvZLfIgmAuPvhOSVcCW6toMOMpHANw==}
+    engines: {node: '>=22.12.0'}
 
   jose@5.10.0:
     resolution: {integrity: sha512-s+3Al/p9g32Iq+oqXxkW//7jk2Vig6FF1CFqzVXoTUXt2qz89YWbL+OwS17NFYEvxC35n0FKeGO2LGYSxeM2Gg==}
@@ -929,7 +929,7 @@ snapshots:
   fsevents@2.3.3:
     optional: true
 
-  hono@4.13.19: {}
+  hono@5.0.3: {}
 
   jose@5.10.0: {}
 
